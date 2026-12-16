@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bpnvok5e0g2fc"]
+
+[ext_resource type="Script" uid="uid://c75ocmf4ol7t5" path="res://jugador.gd" id="1_16k11"]
+[ext_resource type="PackedScene" uid="uid://b7jccqvv86w0q" path="res://espada.tscn" id="2_omvyu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shl25"]
+size = Vector2(32, 32)
+
+[node name="Jugador" type="CharacterBody2D" unique_id=587670039]
+position = Vector2(576, 324)
+script = ExtResource("1_16k11")
+
+[node name="Espada" parent="." unique_id=272383107 instance=ExtResource("2_omvyu")]
+position = Vector2(16, 0)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1294999237]
+color = Color(0.20392157, 0.59607846, 0.85882354, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1921888034]
+shape = SubResource("RectangleShape2D_shl25")

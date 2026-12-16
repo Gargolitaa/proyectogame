@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b7jccqvv86w0q"]
+
+[ext_resource type="Script" uid="uid://bl23qhwaoqbee" path="res://espada.gd" id="1_g856d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0o3dm"]
+size = Vector2(40, 10)
+
+[node name="Espada" type="Node2D" unique_id=272383107]
+script = ExtResource("1_g856d")
+
+[node name="AreaAtaque" type="Area2D" parent="." unique_id=468688278]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAtaque" unique_id=1124748809]
+position = Vector2(20, 0)
+shape = SubResource("RectangleShape2D_0o3dm")
+
+[node name="VisualEspada" type="Polygon2D" parent="." unique_id=279966553]
+color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+polygon = PackedVector2Array(0, -5, 40, -5, 40, 5, 0, 5)
+
+[node name="TimerAtaque" type="Timer" parent="." unique_id=334644842]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="body_entered" from="AreaAtaque" to="." method="_on_area_ataque_body_entered"]
+[connection signal="timeout" from="TimerAtaque" to="." method="_on_timer_ataque_timeout"]

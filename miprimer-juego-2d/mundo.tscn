@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bmn6jrjaw5mnm"]
+
+[ext_resource type="PackedScene" uid="uid://bpnvok5e0g2fc" path="res://jugador.tscn" id="1_6ba58"]
+[ext_resource type="PackedScene" uid="uid://bclqarqg3xjw0" path="res://enemigo.tscn" id="2_fw4w5"]
+[ext_resource type="PackedScene" uid="uid://c4b0vnhfrnhwf" path="res://pared.tscn" id="2_lgngo"]
+
+[node name="Mundo" type="Node2D" unique_id=1735575155]
+position = Vector2(-1, 0)
+
+[node name="Jugador" parent="." unique_id=587670039 instance=ExtResource("1_6ba58")]
+
+[node name="Enemigo" parent="." unique_id=2120314505 instance=ExtResource("2_fw4w5")]
+position = Vector2(640, 324)
+
+[node name="Pared" parent="." unique_id=251217719 instance=ExtResource("2_lgngo")]
+position = Vector2(574, 19)
+scale = Vector2(5.8, 1)
+
+[node name="ParedIzquierda" parent="." unique_id=236362135 instance=ExtResource("2_lgngo")]
+position = Vector2(20, 329.00003)
+rotation = 1.5707964
+scale = Vector2(2.9, 1)
+
+[node name="ParedDerecha" parent="." unique_id=151097823 instance=ExtResource("2_lgngo")]
+position = Vector2(1138, 316.00003)
+rotation = 1.5707964
+scale = Vector2(2.9, 1)
+
+[node name="ParedInferior" parent="." unique_id=38041355 instance=ExtResource("2_lgngo")]
+position = Vector2(582, 631)
+scale = Vector2(5.8, 1)

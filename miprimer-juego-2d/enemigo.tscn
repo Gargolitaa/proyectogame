@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bclqarqg3xjw0"]
+
+[ext_resource type="Script" uid="uid://bidtdamosv7r7" path="res://enemigo.gd" id="1_becj5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3efq"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_becj5"]
+radius = 150.0
+
+[node name="Enemigo" type="CharacterBody2D" unique_id=2120314505 groups=["Enemigos"]]
+script = ExtResource("1_becj5")
+
+[node name="TimerEspera" type="Timer" parent="." unique_id=580477737]
+wait_time = 2.0
+one_shot = true
+
+[node name="TimerPatrulla" type="Timer" parent="." unique_id=1315973583]
+wait_time = 2.0
+autostart = true
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=993917158]
+color = Color(0.90588236, 0.29803923, 0.23529412, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322753245]
+shape = SubResource("RectangleShape2D_s3efq")
+
+[node name="AreaDeteccion" type="Area2D" parent="." unique_id=104680285]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccion" unique_id=2056855542]
+shape = SubResource("CircleShape2D_becj5")
+
+[connection signal="timeout" from="TimerEspera" to="." method="_on_timer_espera_timeout"]
+[connection signal="timeout" from="TimerPatrulla" to="." method="_on_timer_patrulla_timeout"]
+[connection signal="body_entered" from="AreaDeteccion" to="." method="_on_area_deteccion_body_entered"]
+[connection signal="body_exited" from="AreaDeteccion" to="." method="_on_area_deteccion_body_exited"]
